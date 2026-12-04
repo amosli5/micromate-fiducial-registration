@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "micromate-reg"
+version = "0.3.0"
+description = "MicroMate robot registration from unlabeled fiducial detections in X-ray views"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8", "cma>=3.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+experiments = ["pandas", "matplotlib", "jupyter"]
+
+[project.scripts]
+micromate-reg = "micromate_reg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end solver runs (tens of seconds)"]
